@@ -1,12 +1,7 @@
 <%@ page contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
-<%!
-    private String greetingFor(String name) {
-        return "Вітаю! Я " + name + ". Рада бачити вас у своєму портфоліо.";
-    }
-%>
+<%@ taglib prefix="my" tagdir="/WEB-INF/tags" %>
 <%
     String fullName = "Олександра Верещагіна";
-    String greeting = greetingFor(fullName);
     int currentYear = java.time.Year.now().getValue();
 
     String[] skills = {
@@ -24,22 +19,11 @@
     <script src="${pageContext.request.contextPath}/assets/js/script.js" defer></script>
 </head>
 <body>
-<header class="site-header">
-    <a class="logo" href="#home">Oleksandra</a>
-    <button class="menu-toggle" id="menuToggle" aria-label="Відкрити меню" aria-expanded="false">☰</button>
-    <nav id="navigation">
-        <a href="#education">Освіта</a>
-        <a href="#experience">Досвід</a>
-        <a href="#skills">Навички</a>
-        <a href="#projects">Проєкти</a>
-        <a href="#contacts">Контакти</a>
-    </nav>
-</header>
-
+<my:menu />
 <main>
     <section class="section" id="home">
             <p class="eyebrow">ПОРТФОЛІО</p>
-            <h2><%= greeting %></h2>
+            <my:greeting name="Oleksandra Vereshchahina" language="uk" />
             Навчаюся за спеціальністю «Інженерія програмного забезпечення» та розвиваюся
             у веброзробці. Мені цікаво створювати практичні цифрові продукти, працювати
             з базами даних і пояснювати програмування зрозумілою мовою.
@@ -52,12 +36,12 @@
         </div>
         <div class="timeline">
             <article class="timeline-item">
-                <span class="date">2024 — дотепер</span>
+                <span class="date">2025 — дотепер</span>
                 <h3>Ужгородський університет</h3>
                 <p>Бакалавр · 121 «Інженерія програмного забезпечення»</p>
             </article>
             <article class="timeline-item">
-                <span class="date">До 2024 року</span>
+                <span class="date">2021-2025</span>
                 <h3>Природничо-гуманітарний фаховий коледж ДВНЗ «УжНУ»</h3>
                 <p>Фаховий молодший бакалавр</p>
             </article>
@@ -86,11 +70,7 @@
     <section class="section" id="skills">
         <p class="eyebrow">03 / ТЕХНОЛОГІЇ</p>
         <h2>Технічні навички</h2>
-        <div class="skill-list">
-            <% for (String skill : skills) { %>
-                <span class="skill"><%= skill %></span>
-            <% } %>
-        </div>
+        <my:list items="<%= skills %>" />
     </section>
 
     <section class="section" id="projects">
@@ -100,7 +80,7 @@
             <article class="info-card project-card">
                 <span class="project-type">WEB DEVELOPMENT</span>
                 <h3>Cinema Online</h3>
-                <p>Вебзастосунок для роботи з інформацією про кіно. У проєкті використано PHP, Laravel, Livewire та PostgreSQL.</p>
+                <p>Вебзастосунок для роботи для спільного перегляду фільмів. У проєкті використано PHP, Laravel, Livewire та PostgreSQL.</p>
                 <a class="text-link" href="https://github.com/Sashka11111/cinema-online" target="_blank" rel="noopener">Переглянути на GitHub</a>
             </article>
             <article class="info-card project-card">
